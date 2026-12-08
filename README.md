@@ -26,7 +26,7 @@
 │   └── test
 │       ├── java
 │       │   └── CountPathsOfLengthKTest.java  # Unit-тесты
-│       └── resources                         # Графы в формате json для тестов
-│           └── ... 
+│       └── resources                         
+│           └── ...                           # Графы в формате json для тестов
 └── README.md                                 # Описание проекта
 ```

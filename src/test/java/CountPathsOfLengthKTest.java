@@ -1,9 +1,6 @@
-
 import org.junit.jupiter.api.Test;
 import ru.leti.wise.task.graph.util.FileLoader;
-
 import java.io.FileNotFoundException;
-
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 public class CountPathsOfLengthKTest {
