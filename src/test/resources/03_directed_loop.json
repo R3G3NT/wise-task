@@ -1,0 +1,41 @@
+{
+  "vertexCount": 2,
+  "edgeCount": 2,
+  "isDirect": true,
+  "vertexList": [
+    {
+      "id": 1,
+      "weight": 10000,
+      "label": "5",
+      "xCoordinate": 434,
+      "yCoordinate": 343,
+      "color": "GREEN"
+    },
+    {
+      "id": 2,
+      "weight": 0,
+      "label": "17",
+      "xCoordinate": 582,
+      "yCoordinate": 351,
+      "color": "RED"
+    }
+  ],
+  "edgeList": [
+    {
+      "source": 1,
+      "target": 2,
+      "weight": 0,
+      "label": "",
+      "color": "GRAY"
+    },
+    {
+      "source": 1,
+      "target": 1,
+      "weight": 0,
+      "label": "",
+      "color": "GRAY"
+    }
+  ],
+  "isNamed": false,
+  "name": null
+}
