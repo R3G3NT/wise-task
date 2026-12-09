@@ -1,8 +1,11 @@
 import org.junit.jupiter.api.Test;
 import ru.leti.wise.task.graph.util.FileLoader;
-import java.io.FileNotFoundException;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
+/**
+ * Unit-тесты класса CountPathsOfLengthK.
+ * @author Лунёва Евгения 5382
+ */
 public class CountPathsOfLengthKTest {
 
     private final CountPathsOfLengthK counter = new CountPathsOfLengthK();
@@ -10,10 +13,8 @@ public class CountPathsOfLengthKTest {
     /**
      * Загрузка графа и проверка результата.
      */
-    private void checkGraph(String fileName, int expected)
-            throws FileNotFoundException {
-        var graph = FileLoader.loadGraphFromJson(
-                "src/test/resources/" + fileName);
+    private void checkGraph(String fileName, int expected) {
+        var graph = FileLoader.loadGraphFromJson("src/test/resources/" + fileName);
         assertThat(counter.run(graph)).isEqualTo(expected);
     }
 
@@ -21,7 +22,7 @@ public class CountPathsOfLengthKTest {
      * Исходный граф из примера.
      */
     @Test
-    public void example() throws FileNotFoundException {
+    public void example() {
         checkGraph("example.json", 1);
     }
 
@@ -29,7 +30,7 @@ public class CountPathsOfLengthKTest {
      * Проверка маршрута нулевой длины.
      */
     @Test
-    public void zeroLength() throws FileNotFoundException {
+    public void zeroLength() {
         checkGraph("01_zero_length.json", 0);
     }
 
@@ -37,7 +38,7 @@ public class CountPathsOfLengthKTest {
      * Граф без рёбер.
      */
     @Test
-    public void noEdges() throws FileNotFoundException {
+    public void noEdges() {
         checkGraph("02_no_edges.json", 0);
     }
 
@@ -46,7 +47,7 @@ public class CountPathsOfLengthKTest {
      * Проверка большого значения k.
      */
     @Test
-    public void directedLoop() throws FileNotFoundException {
+    public void directedLoop() {
         checkGraph("03_directed_loop.json", 1);
     }
 
@@ -55,7 +56,7 @@ public class CountPathsOfLengthKTest {
      * против направления рёбер.
      */
     @Test
-    public void reverseDirection() throws FileNotFoundException {
+    public void reverseDirection() {
         checkGraph("04_reverse_direction.json", 0);
     }
 
@@ -64,7 +65,7 @@ public class CountPathsOfLengthKTest {
      * Два различных маршрута длины 2.
      */
     @Test
-    public void diamond() throws FileNotFoundException {
+    public void diamond() {
         checkGraph("05_diamond.json", 2);
     }
 
@@ -73,7 +74,7 @@ public class CountPathsOfLengthKTest {
      * Повторное прохождение рёбер.
      */
     @Test
-    public void undirectedPath() throws FileNotFoundException {
+    public void undirectedPath() {
         checkGraph("06_undirected_path.json", 3);
     }
 
@@ -82,7 +83,7 @@ public class CountPathsOfLengthKTest {
      * Проверка большого значения k.
      */
     @Test
-    public void directedCycle() throws FileNotFoundException {
+    public void directedCycle() {
         checkGraph("07_directed_cycle.json", 1);
     }
 
@@ -90,7 +91,7 @@ public class CountPathsOfLengthKTest {
      * Граф-звезда K(1,5).
      */
     @Test
-    public void star() throws FileNotFoundException {
+    public void star() {
         checkGraph("08_star.json", 25);
     }
 
@@ -99,7 +100,7 @@ public class CountPathsOfLengthKTest {
      * Начало и конец в разных компонентах.
      */
     @Test
-    public void disconnected() throws FileNotFoundException {
+    public void disconnected() {
         checkGraph("09_disconnected.json", 0);
     }
 
@@ -108,7 +109,7 @@ public class CountPathsOfLengthKTest {
      * Проверка отсутствия двойного учёта петли.
      */
     @Test
-    public void undirectedLoop() throws FileNotFoundException {
+    public void undirectedLoop() {
         checkGraph("10_undirected_loop.json", 3);
     }
 
@@ -117,7 +118,7 @@ public class CountPathsOfLengthKTest {
      * Проверка плотной матрицы смежности.
      */
     @Test
-    public void completeGraph() throws FileNotFoundException {
+    public void completeGraph() {
         checkGraph("11_complete_graph.json", 1640);
     }
 
@@ -125,7 +126,7 @@ public class CountPathsOfLengthKTest {
      * Полный двудольный граф K(2,3).
      */
     @Test
-    public void bipartiteGraph() throws FileNotFoundException {
+    public void bipartiteGraph() {
         checkGraph("12_bipartite_graph.json", 36);
     }
 
@@ -134,7 +135,7 @@ public class CountPathsOfLengthKTest {
      * 10 вершин и 15 рёбер.
      */
     @Test
-    public void petersen() throws FileNotFoundException {
+    public void petersen() {
         checkGraph("13_petersen.json", 253);
     }
 
@@ -143,7 +144,7 @@ public class CountPathsOfLengthKTest {
      * Маршруты между противоположными вершинами.
      */
     @Test
-    public void cube() throws FileNotFoundException {
+    public void cube() {
         checkGraph("14_cube.json", 60);
     }
 }

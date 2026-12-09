@@ -11,6 +11,7 @@ import java.util.Map;
 /**
  * Подсчитывает число путей длины k из зелёной вершины
  * в красную вершину, где k задаётся весом зелёной вершины.
+ * @author Рязанов Андрей 5382
  */
 public class CountPathsOfLengthK implements GraphCharacteristic {
 
