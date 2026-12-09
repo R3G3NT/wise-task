@@ -20,6 +20,7 @@
 
 ```text
 ├── build.gradle                              # Настройки сборки Gradle
+├── documentation                             # Отчёты и теория 
 ├── src
 │   ├── main/java
 │   │   └── CountPathsOfLengthK.java          # Основной класс плагина
