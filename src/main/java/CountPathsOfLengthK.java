@@ -27,7 +27,7 @@ public class CountPathsOfLengthK implements GraphCharacteristic {
     }
 
     /**
-     * Оптимизированное умножение двух матриц размера n x n (порядок циклов i -> k -> j).
+     * Оптимизированное умнцожение двух матриц размера n x n (порядок циклов i -> k -> j).
      */
     public static int[][] multiplyMatrices(int[][] A, int[][] B) {
         int n = A.length;
@@ -88,7 +88,7 @@ public class CountPathsOfLengthK implements GraphCharacteristic {
         List<Vertex> vertices = graph.getVertexList();
         int n = vertices.size();
         if (n == 0) {
-            return 0;
+            return -1;
         }
 
         Map<Integer, Integer> idToIndex = new HashMap<>();
@@ -110,7 +110,7 @@ public class CountPathsOfLengthK implements GraphCharacteristic {
 
         // Если не найдена стартовая или конечная вершина либо длина пути k отрицательная
         if (startIdx == -1 || endIdx == -1 || k < 0) {
-            return 0;
+            return -1;
         }
 
         int[][] A = buildAdjacencyMatrix(graph, idToIndex);
